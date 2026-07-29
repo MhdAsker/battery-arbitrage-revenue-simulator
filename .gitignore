@@ -3,6 +3,7 @@
 
 # local tooling config -- not part of the project
 .claude/
+SKILL.md
 
 # data — regenerable via src/optimizer.py, src/forecast_dispatch.py, src/analysis.py
 data/raw/

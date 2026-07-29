@@ -55,8 +55,10 @@ pretrained XGBoost/LightGBM models, then:
 4. Decomposes the gap by season, negative-price days, and (if available) a
    sibling project's labeled Dunkelflaute events.
 
-See **[SKILL.md](SKILL.md)** for the full LP formulation, battery model, and
-recursive-forecasting algorithm with rationale for every non-obvious choice.
+The full LP formulation, battery model, and recursive-forecasting algorithm
+are documented directly in the source — see the module docstrings in
+`src/optimizer.py` and `src/forecast_dispatch.py` for the rationale behind
+every non-obvious choice.
 
 ## What it needs from the upstream project
 
@@ -107,7 +109,7 @@ change the battery parameters and need a fresh solve.
 
 `src/forecast_dispatch.py` is the slow step on a cold cache (~90s): it makes
 one model prediction per hour per day (8,040 predictions × 2 models) because
-the recursive forecast can't be vectorized — see SKILL.md for why.
+the recursive forecast can't be vectorized — see that module's docstring for why.
 
 ## Key results
 
@@ -142,7 +144,6 @@ no intraday/balancing markets modelled), and operator takeaways:
 
 ```
 Battery-Optimisation-Energy/
-├── SKILL.md                     # LP formulation, battery model, forecasting methodology -- read this first
 ├── RESULTS.md                   # headline number, methodology caveats, operator takeaways
 ├── requirements.txt
 ├── data/processed/               # cached forecasts, dispatch schedules, daily revenue (Parquet)
@@ -169,7 +170,8 @@ Battery-Optimisation-Energy/
   year, and single-year only — 2022-2023 was the forecasting models' training
   data and is excluded to avoid evaluating them on memorized data
 
-See [SKILL.md](SKILL.md) for the full rationale behind each of these.
+See the docstrings in `src/battery.py` and `src/optimizer.py` for the full
+rationale behind each of these.
 
 ## License
 
