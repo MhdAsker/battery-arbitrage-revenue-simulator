@@ -1,0 +1,26 @@
+# secrets
+.env
+
+# local tooling config -- not part of the project
+.claude/
+
+# data — regenerable via src/optimizer.py, src/forecast_dispatch.py, src/analysis.py
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
